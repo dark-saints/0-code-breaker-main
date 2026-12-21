@@ -1,14 +1,14 @@
 {
   "name": "zero-code-breaker",
   "version": "3.1.2",
-  "description": "WhatsApp MD-Style Multi-Command Bot by Supreme",
+  "description": "𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ — WhatsApp MD-Style Multi-Command Bot",
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
     "start:low": "LOW_RESOURCE_MODE=1 node --max-old-space-size=192 index.js",
     "dev": "nodemon index.js",
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "start:bot": "node index.js"
   },
   "keywords": [
@@ -18,7 +18,7 @@
     "baileys",
     "library"
   ],
-  "author": "AgentX",
+  "author": "Benjamin Ndirangu",
   "license": "MIT",
   "engines": {
     "node": ">=24.0.0",

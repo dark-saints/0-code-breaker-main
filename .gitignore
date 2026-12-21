@@ -1,0 +1,17 @@
+# Installed packages and downloaded bot runtime (never commit these)
+node_modules/
+.update-backup/
+.obfuscate-cache.json
+# Credentials, pairing metadata and saved sessions must never enter Git
+.env
+.env.*
+!.env.example
+data/
+session/
+auth/
+credentials/
+*.session
+*.json.session
+*.log
+npm-debug.log*
+.DS_Store

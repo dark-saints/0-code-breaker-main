@@ -21,13 +21,13 @@ WORKDIR /app
 
 # Dependencies in their own layer so source edits don't reinstall everything.
 # No lockfile by design (this distribution resolves at build time).
-COPY package.json ./
-RUN npm install --omit=dev --no-audit --no-fund
+COPY package*.json ./
+RUN if [ -f package-lock.json ]; then npm ci --omit=dev --no-audit --no-fund; else npm install --omit=dev --no-audit --no-fund; fi
 
 # Loader source (see .dockerignore for what is excluded).
 COPY . .
 
-# The loader writes to /app at runtime (.env, .update-backup) and creates
+# The loader writes to /app at runtime (.env, .update-backup, data/) and creates
 # node_modules/xsqlite3/core0..core4/lib_signals/ for the downloaded bot,
 # so the entire workdir — node_modules included — must be owned by the
 # runtime user. Never run as root.

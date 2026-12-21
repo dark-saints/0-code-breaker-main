@@ -14,7 +14,6 @@ const BROWSER_NAME = 'Chrome';
 const BROWSER_VERSION = '20.0.04';
 const candidates = [
   path.join(__dirname, 'node_modules/@whiskeysockets/baileys/lib/Socket/index.js'),
-  path.join(__dirname, 'node_modules/junexbaileys/lib/Socket/index.js'),
 ];
 
 for (const file of candidates) {

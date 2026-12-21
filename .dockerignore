@@ -9,7 +9,6 @@ database
 session
 data
 test
-package-lock.json
 yarn.lock
 README.md
 app.json
