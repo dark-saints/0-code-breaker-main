@@ -29,7 +29,7 @@ button{font:inherit;cursor:pointer}
 .result-label{font-size:11px;letter-spacing:2px;font-weight:750;color:#9db0a6}
 .code{font-size:clamp(27px,8vw,38px);font-weight:800;letter-spacing:6px;color:var(--green);margin:13px 0}
 .result-hint,.connection{font-size:13px;line-height:1.55;color:#b7c7c0}
-.connection{margin-top:12px}
+.connection{margin-top:12px}\n.diagnostics{display:none;margin-top:18px;padding:14px;border:1px solid #26383f;border-radius:12px;background:#071116;text-align:left}\n.diagnostics h3{font-size:13px;margin:0 0 9px;color:#cbd8dc}\n.diagnostics pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;margin:0;color:#9eafb5;font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
 .copy{margin-top:16px;padding:11px 19px;border:1px solid #3b5a49;border-radius:10px;background:#122b1e;color:#e4f1e9;font-weight:650}
 .dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:23px}
 .dashboard-head p{margin-top:5px;font-size:14px}
@@ -67,6 +67,7 @@ button{font:inherit;cursor:pointer}
     <p class="result-hint">In WhatsApp, open <strong>Linked devices</strong>, choose <strong>Link with phone number instead</strong>, then enter this code.</p>
     <div class="connection" id="connection">Waiting for WhatsApp to finish linking…</div>
     <button class="copy" id="copy" type="button">Copy code</button>
+    <div class="diagnostics" id="diagnostics"><h3>Pairing diagnostics</h3><pre id="diagnosticLines">Waiting for bot output…</pre></div>
   </section>
 </section>
 
@@ -106,6 +107,11 @@ async function checkSession(id){
     let data;
     try{data=JSON.parse(raw)}catch{throw new Error('The pairing server returned HTML instead of JSON. Check the Heroku deployment and Procfile.')}
     if(!response.ok)throw new Error(data.error||'Session status unavailable.');
+    if(Array.isArray(data.diagnostics)){
+      const panel=document.getElementById('diagnostics');
+      const lines=document.getElementById('diagnosticLines');
+      if(data.diagnostics.length){panel.style.display='block';lines.textContent=data.diagnostics.join('\n')}
+    }
     if(data.code&&!codeBox.textContent){
       codeBox.textContent=data.code;
       result.style.display='block';
@@ -117,6 +123,8 @@ async function checkSession(id){
       connection.style.color='var(--green)';
       stopPolling();
     }else if(data.state==='failed'||data.state==='disconnected'||data.state==='expired'){
+      result.style.display='block';
+      document.getElementById('diagnostics').style.display='block';
       connection.textContent=data.error||'The session ended. Generate a new code.';
       connection.style.color='var(--red)';
       setStatus(data.error||'The pairing session failed.');
@@ -143,7 +151,10 @@ form.addEventListener('submit',async event=>{
     if(!response.ok)throw new Error(data.error||'Could not start pairing.');
     currentSession=data.session;
     setStatus('Requesting your linking code…',true);
+    result.style.display='block';
     connection.textContent='Requesting a code…';connection.style.color='';
+    document.getElementById('diagnostics').style.display='block';
+    document.getElementById('diagnosticLines').textContent='Waiting for bot startup output…';
     pollTimer=setInterval(()=>checkSession(currentSession),500);
     await checkSession(currentSession);
   }catch(error){setStatus(error.message)}

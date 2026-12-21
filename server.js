@@ -75,7 +75,7 @@ function startPairing(number) {
   const session = {
     id, number, botPort, state: 'starting', code: null, error: null,
     child: null, createdAt: Date.now(), cleanupTimer: null, codeTimer: null,
-    buffer: '',
+    buffer: '', logLines: [], logPending: '',
   };
   sessions.set(id, session);
 
@@ -93,6 +93,21 @@ function startPairing(number) {
     process.stdout.write(chunk);
     const output = chunk.toString('utf8').replace(ANSI, '');
     session.buffer = (session.buffer + output).slice(-16000);
+
+    // Keep a small, redacted diagnostic tail so failures can be inspected
+    // from the pairing page even when Heroku CLI logs are unavailable.
+    const safeOutput = output
+      .replace(/\b\d{8,15}\b/g, '[phone redacted]')
+      .replace(/\b[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}\b/gi, '[pairing code redacted]')
+      .replace(/(token|password|secret|apikey|api_key)(\s*[:=]\s*)\S+/gi, '$1$2[redacted]');
+    session.logPending += safeOutput;
+    const parts = session.logPending.split(/\r?\n/);
+    session.logPending = parts.pop() || '';
+    for (const line of parts) {
+      const clean = line.trim();
+      if (clean) session.logLines.push({ at: Date.now(), message: clean.slice(0, 400) });
+    }
+    if (session.logLines.length > 35) session.logLines.splice(0, session.logLines.length - 35);
 
     if (session.state === 'starting') {
       for (const pattern of CODE_PATTERNS) {
@@ -185,6 +200,7 @@ const server = http.createServer((req, res) => {
       state: session.state,
       code: session.code,
       error: session.error,
+      diagnostics: session.logLines.slice(-25).map(item => item.message),
     });
   }
 
