@@ -1,0 +1,31 @@
+{
+  "name": "𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ",
+  "description": "𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ - WhatsApp MD Multi-Device Bot powered by Baileys",
+  "repository": "https://github.com/dark-saints/0-code-breaker-main",
+  "logo": "https://u.pone.rs/nyufvtqx.jpeg",
+  "keywords": [
+    "whatsapp",
+    "baileys",
+    "bot",
+    "node",
+    "md",
+    "𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ"
+  ],
+  "stack": "heroku-26",
+  "buildpacks": [
+    {
+      "url": "https://github.com/heroku/heroku-buildpack-nodejs.git"
+    }
+  ],
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "addons": [
+    {
+      "plan": "heroku-postgresql:essential-0"
+    }
+  ]
+}

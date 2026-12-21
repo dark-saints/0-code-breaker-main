@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071116">
+<title>Link a device | 0% CODE BREAKER</title>
+<style>
+:root{color-scheme:dark;--bg:#071116;--card:#101d23;--field:#09141a;--line:#26383f;--green:#20cf68;--muted:#8b9ba2;--ink:#edf4f5;--red:#ff817d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.page{width:min(100% - 28px,650px);margin:22px auto 38px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:26px 25px;margin-bottom:18px;box-shadow:0 12px 32px #0002}
+h1{font-size:25px;line-height:1.2;margin:0 0 12px;font-weight:720;letter-spacing:-.5px}
+h2{font-size:20px;margin:0 0 7px;letter-spacing:-.3px}
+p{color:var(--muted);line-height:1.6;margin:0}
+.intro{font-size:15px;margin-bottom:25px}
+label{display:block;font-size:14px;font-weight:650;margin-bottom:10px}
+.input-wrap{display:flex;align-items:center;min-height:58px;border:1px solid #34464d;border-radius:13px;background:var(--field);overflow:hidden}
+input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;padding:15px 17px}
+input::placeholder{color:#687a82}
+.hint{font-size:12px;margin-top:10px}
+button{font:inherit;cursor:pointer}
+.primary{width:100%;border:0;border-radius:12px;background:var(--green);color:#04170c;font-size:16px;font-weight:760;padding:17px;margin-top:22px}
+.primary:disabled{opacity:.62;cursor:wait}
+.status{min-height:22px;margin-top:14px;font-size:13px;line-height:1.5;color:var(--red)}
+.status.ok{color:var(--green)}
+.result{display:none;margin-top:17px;padding:20px 16px;border:1px solid #24563c;border-radius:14px;background:#0b2117;text-align:center}
+.result-label{font-size:11px;letter-spacing:2px;font-weight:750;color:#9db0a6}
+.code{font-size:clamp(27px,8vw,38px);font-weight:800;letter-spacing:6px;color:var(--green);margin:13px 0}
+.result-hint,.connection{font-size:13px;line-height:1.55;color:#b7c7c0}
+.connection{margin-top:12px}
+.copy{margin-top:16px;padding:11px 19px;border:1px solid #3b5a49;border-radius:10px;background:#122b1e;color:#e4f1e9;font-weight:650}
+.dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:23px}
+.dashboard-head p{margin-top:5px;font-size:14px}
+.refresh{border:0;border-radius:10px;background:#173329;color:#c5ebd3;padding:11px 15px;font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{min-width:0;padding:16px;border:1px solid #24363d;border-radius:13px;background:#09151a}
+.value{font-size:26px;font-weight:780;color:var(--green);letter-spacing:-.6px}
+.stat p{font-size:13px;margin-top:5px}
+.meta{font-size:12px;color:#89999f;margin:19px 0 15px;line-height:1.6}
+.table-head,.session-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid #26363c;font-size:13px}
+.table-head{font-weight:700;color:#94a5aa}
+.session-row{color:#dce5e7}
+.state{font-weight:700;color:#f0a39c}
+.state.active{color:var(--green)}
+.empty{padding:16px 8px;color:var(--muted);font-size:13px}
+.footer{text-align:center;color:#71838a;font-size:13px;margin-top:24px}
+.footer strong{color:#b7c5c9}
+@media(max-width:480px){.page{width:calc(100% - 22px);margin-top:14px}.card{padding:23px 20px;border-radius:17px}.dashboard-head{align-items:flex-start}.refresh{padding:10px 12px}.stat{padding:14px}.value{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="page">
+<section class="card">
+  <h1>Link a device</h1>
+  <p class="intro">Enter your WhatsApp number with country code (no + sign).</p>
+  <form id="pairForm">
+    <label for="number">Phone number</label>
+    <div class="input-wrap"><input id="number" name="number" type="tel" inputmode="numeric" autocomplete="tel" placeholder="2547XXXXXXXX" required maxlength="15" aria-label="WhatsApp number"></div>
+    <button class="primary" id="submit" type="submit">Generate code</button>
+  </form>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <section class="result" id="result" aria-live="polite">
+    <div class="result-label">YOUR LINKING CODE</div>
+    <div class="code" id="code"></div>
+    <p class="result-hint">In WhatsApp, open <strong>Linked devices</strong>, choose <strong>Link with phone number instead</strong>, then enter this code.</p>
+    <div class="connection" id="connection">Waiting for WhatsApp to finish linking…</div>
+    <button class="copy" id="copy" type="button">Copy code</button>
+  </section>
+</section>
+
+<section class="card">
+  <div class="dashboard-head">
+    <div><h2>Bot dashboard</h2><p>Live connection status and bot health.</p></div>
+    <button class="refresh" id="refresh" type="button">Refresh</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="value" id="connected">0</div><p>Connected</p></div>
+    <div class="stat"><div class="value" id="connecting">0</div><p>Connecting</p></div>
+    <div class="stat"><div class="value" id="failed">0</div><p>Failed / offline</p></div>
+    <div class="stat"><div class="value" id="memory">—</div><p>Memory</p></div>
+  </div>
+  <div class="meta" id="meta">0% CODE BREAKER · Loading status…</div>
+  <div class="table-head"><span>Number</span><span>Status</span></div>
+  <div id="sessions"><div class="empty">No pairing sessions yet.</div></div>
+</section>
+<div class="footer">0% Code Breaker</div>
+</div>
+<script>
+const form=document.getElementById('pairForm');
+const button=document.getElementById('submit');
+const statusBox=document.getElementById('status');
+const result=document.getElementById('result');
+const codeBox=document.getElementById('code');
+const connection=document.getElementById('connection');
+let pollTimer=null;
+let currentSession=null;
+
+function setStatus(message,ok=false){statusBox.textContent=message;statusBox.className=ok?'status ok':'status'}
+function stopPolling(){if(pollTimer){clearInterval(pollTimer);pollTimer=null}}
+async function checkSession(id){
+  try{
+    const response=await fetch('/api/session/'+encodeURIComponent(id),{cache:'no-store'});
+    const raw=await response.text();
+    let data;
+    try{data=JSON.parse(raw)}catch{throw new Error('The pairing server returned HTML instead of JSON. Check the Heroku deployment and Procfile.')}
+    if(!response.ok)throw new Error(data.error||'Session status unavailable.');
+    if(data.code&&!codeBox.textContent){
+      codeBox.textContent=data.code;
+      result.style.display='block';
+      setStatus('Code generated. Finish linking in WhatsApp.',true);
+      connection.textContent='Waiting for WhatsApp to finish linking…';
+    }
+    if(data.state==='active'){
+      connection.textContent='✓ WhatsApp connected — the bot is running.';
+      connection.style.color='var(--green)';
+      stopPolling();
+    }else if(data.state==='failed'||data.state==='disconnected'||data.state==='expired'){
+      connection.textContent=data.error||'The session ended. Generate a new code.';
+      connection.style.color='var(--red)';
+      setStatus(data.error||'The pairing session failed.');
+      stopPolling();
+    }
+  }catch(error){
+    connection.textContent=error.message;
+    connection.style.color='var(--red)';
+    stopPolling();
+  }
+  loadDashboard();
+}
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const number=document.getElementById('number').value.replace(/\D/g,'');
+  if(number.length<8||number.length>15||number.startsWith('0')){setStatus('Enter a valid number with country code.');return}
+  stopPolling();currentSession=null;codeBox.textContent='';result.style.display='none';
+  button.disabled=true;button.textContent='Starting…';setStatus('Starting the bot and requesting a linking code…');
+  try{
+    const response=await fetch('/api/pair',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({number})});
+    const raw=await response.text();
+    let data;
+    try{data=JSON.parse(raw)}catch{throw new Error('The pairing server returned HTML instead of JSON. Confirm Heroku is running server.js and redeploy.')}
+    if(!response.ok)throw new Error(data.error||'Could not start pairing.');
+    currentSession=data.session;
+    setStatus('Requesting your linking code…',true);
+    connection.textContent='Requesting a code…';connection.style.color='';
+    pollTimer=setInterval(()=>checkSession(currentSession),500);
+    await checkSession(currentSession);
+  }catch(error){setStatus(error.message)}
+  finally{button.disabled=false;button.textContent='Generate code'}
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(codeBox.textContent);setStatus('Code copied.',true)}
+  catch{setStatus('Select and copy the code manually.')}
+});
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+async function loadDashboard(){
+  try{
+    const response=await fetch('/api/dashboard',{cache:'no-store'});
+    if(!response.ok)throw new Error('Status unavailable');
+    const raw=await response.text();
+    let data;try{data=JSON.parse(raw)}catch{throw new Error('Dashboard returned non-JSON data')}
+    document.getElementById('connected').textContent=data.counts.connected;
+    document.getElementById('connecting').textContent=data.counts.connecting;
+    document.getElementById('failed').textContent=data.counts.failed;
+    document.getElementById('memory').textContent=data.memoryMb+' MB';
+    const mins=Math.floor(data.uptimeSeconds/60);
+    document.getElementById('meta').textContent='0% CODE BREAKER · uptime '+mins+'m · updated '+new Date().toLocaleTimeString();
+    const rows=data.sessions||[];
+    const available=rows.find(row=>row.code);
+    if(available&&!codeBox.textContent){
+      codeBox.textContent=available.code;
+      result.style.display='block';
+      setStatus('Code generated. Finish linking in WhatsApp.',true);
+      connection.textContent='Waiting for WhatsApp to finish linking…';
+    }
+    document.getElementById('sessions').innerHTML=rows.length?rows.map(row=>{
+      const active=row.state==='active';
+      return '<div class="session-row"><span>'+escapeHtml(row.number)+'</span><span class="state '+(active?'active':'')+'">'+escapeHtml(row.state)+'</span></div>';
+    }).join(''):'<div class="empty">No pairing sessions yet.</div>';
+  }catch{document.getElementById('meta').textContent='Dashboard status is temporarily unavailable.'}
+}
+document.getElementById('refresh').addEventListener('click',loadDashboard);
+loadDashboard();
+setInterval(loadDashboard,8000);
+</script>
+</body>
+</html>
