@@ -293,10 +293,21 @@ class PairingManager extends EventEmitter {
 
   spawnInstance(session, remoteId, generation) {
     if (session.child || session.deleted || generation !== session.launchGeneration) return;
+    const rssWarnMb = process.env.CODE_BREAKER_RSS_WARN_MB || process.env.JUNE_RSS_WARN_MB || '350';
+    const maxStoredChats = process.env.CODE_BREAKER_MAX_STORED_CHATS || process.env.JUNE_MAX_STORED_CHATS || '150';
+    const maxMediaMb = process.env.CODE_BREAKER_MAX_MEDIA_MB || process.env.JUNE_MAX_MEDIA_MB || '48';
+    const hotReload = process.env.CODE_BREAKER_HOT_RELOAD || process.env.JUNE_HOT_RELOAD || 'false';
     const env = { ...process.env, PAIRING_NUMBER: session.number, PORT: String(session.botPort),
       JUNE_SESSION_DIR: session.authDir, CODE_BREAKER_SESSION_DIR: session.authDir,
-      JUNE_DB_DIR: path.join(session.runtimeDir, 'data'), JUNE_DB_FILE: path.join(session.runtimeDir, 'data', 'june-ultra.db'),
-      JUNE_DB_BACKUP_FILE: path.join(session.runtimeDir, 'data', 'june-ultra.db.backup'),
+      JUNE_DB_DIR: path.join(session.runtimeDir, 'data'), CODE_BREAKER_DB_DIR: path.join(session.runtimeDir, 'data'),
+      JUNE_DB_FILE: path.join(session.runtimeDir, 'data', 'code-breaker.db'),
+      JUNE_DB_BACKUP_FILE: path.join(session.runtimeDir, 'data', 'code-breaker.db.backup'),
+      CODE_BREAKER_DB_FILE: path.join(session.runtimeDir, 'data', 'code-breaker.db'),
+      CODE_BREAKER_DB_BACKUP_FILE: path.join(session.runtimeDir, 'data', 'code-breaker.db.backup'),
+      CODE_BREAKER_RSS_WARN_MB: rssWarnMb, JUNE_RSS_WARN_MB: rssWarnMb,
+      CODE_BREAKER_MAX_STORED_CHATS: maxStoredChats, JUNE_MAX_STORED_CHATS: maxStoredChats,
+      CODE_BREAKER_MAX_MEDIA_MB: maxMediaMb, JUNE_MAX_MEDIA_MB: maxMediaMb,
+      CODE_BREAKER_HOT_RELOAD: hotReload, JUNE_HOT_RELOAD: hotReload,
       CODE_BREAKER_DATA_DIR: this.dataDir, CODE_BREAKER_INSTANCE_ID: session.id, INSTANCE_ID: session.id,
       BOT_PROCESS_ID: session.id, HOME: session.homeDir, TMPDIR: session.tmpDir, TMP: session.tmpDir, TEMP: session.tmpDir,
       XDG_DATA_HOME: path.join(session.homeDir, '.local', 'share'), XDG_CACHE_HOME: session.cacheDir, XDG_CONFIG_HOME: path.join(session.homeDir, '.config'),

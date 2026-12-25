@@ -49,6 +49,25 @@ test('bundled bot provisioning copies the real App-State command tree without a 
   assert.equal(fs.existsSync(path.join(session.cwd, 'bot', 'app-state')), false);
 });
 
+test('CODE_BREAKER runtime settings map to the bundled bot compatibility settings', async () => {
+  const manager = await setup();
+  const session = manager.pair('254700000000').session;
+  await waitFor(() => Boolean(started(manager, session.id)), 'bot process with mapped runtime settings');
+  const processInfo = started(manager, session.id);
+  assert.equal(path.basename(processInfo.databaseFile), 'code-breaker.db');
+  assert.equal(path.basename(processInfo.databaseBackupFile), 'code-breaker.db.backup');
+  for (const [currentName, legacyName, configuredName, legacyConfiguredName, fallback] of [
+    ['rssWarnMb', 'legacyRssWarnMb', 'CODE_BREAKER_RSS_WARN_MB', 'JUNE_RSS_WARN_MB', '350'],
+    ['maxStoredChats', 'legacyMaxStoredChats', 'CODE_BREAKER_MAX_STORED_CHATS', 'JUNE_MAX_STORED_CHATS', '150'],
+    ['maxMediaMb', 'legacyMaxMediaMb', 'CODE_BREAKER_MAX_MEDIA_MB', 'JUNE_MAX_MEDIA_MB', '48'],
+    ['hotReload', 'legacyHotReload', 'CODE_BREAKER_HOT_RELOAD', 'JUNE_HOT_RELOAD', 'false'],
+  ]) {
+    const expected = process.env[configuredName] || process.env[legacyConfiguredName] || fallback;
+    assert.equal(processInfo.runtimeConfig[currentName], expected);
+    assert.equal(processInfo.runtimeConfig[legacyName], expected);
+  }
+});
+
 test('actual WhatsApp code is displayed only for its own instance; logs are redacted', async () => {
   const manager = await setup({ writeNestedCredentials: true });
   const result = manager.pair('254700000001'); assert.equal(result.status, 202);

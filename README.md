@@ -28,7 +28,7 @@ If a deployment later chooses to provide `DATABASE_URL` and `CREDENTIAL_ENCRYPTI
 
 ## Preserved bot functionality
 
-The existing command source, plugins, Baileys dependency, configuration aliases and startup compatibility identifiers are preserved. The production command source is vendored under `vendor/bot` so deployment does not depend on a private remote download during startup. Internal compatibility names such as `JUNE_*` remain where the original command implementation requires them; website, dashboard, deployment metadata and user-facing project identity use the official name **𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ**.
+The existing command source, plugins, Baileys dependency, configuration aliases and startup compatibility identifiers are preserved. The production command source is vendored under `vendor/bot` so deployment does not depend on a private remote download during startup. The supervisor uses **CODE_BREAKER** names in deployment configuration and maps them to legacy internal settings only when launching the bundled command implementation. Website, dashboard, deployment metadata and user-facing project identity use **𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ**.
 
 The filesystem preflight creates nested credential directories before synchronous, callback and promise writes. It also notifies the supervisor after successful instance-scoped auth changes. On connection, process exit, and shutdown, the supervisor saves that instance's own encrypted snapshot. On restart, each saved instance restores its own snapshot before its own process is launched.
 
@@ -48,7 +48,7 @@ The filesystem preflight creates nested credential directories before synchronou
 | `PAIRING_CODE_TTL_MS` | `300000` | Real WhatsApp code lifetime |
 | `PAIRING_RATE_COOLDOWN_MS` | `600000` | Base cooldown after rate-overlimit |
 | `OWNER_NUMBER`, `OPENWEATHER_API_KEY` | existing values | Preserved bot configuration |
-| `JUNE_RSS_WARN_MB`, `JUNE_MAX_STORED_CHATS`, `JUNE_MAX_MEDIA_MB`, `JUNE_HOT_RELOAD` | existing defaults | Preserved production runtime tuning |
+| `CODE_BREAKER_RSS_WARN_MB`, `CODE_BREAKER_MAX_STORED_CHATS`, `CODE_BREAKER_MAX_MEDIA_MB`, `CODE_BREAKER_HOT_RELOAD` | `350`, `150`, `48`, `false` | Production runtime tuning |
 
 Node.js 24 and npm 10 or newer are required. Use `npm ci` and `npm start` for the website and supervisor, or `npm run start:bot` only when intentionally running the preserved bot entrypoint. `npm test` runs the deterministic test fixtures; those fixtures never run in production.
 

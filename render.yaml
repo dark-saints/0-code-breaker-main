@@ -21,11 +21,11 @@ services:
         value: "false"
       - key: AUTO_RESUME
         value: "false"
-      - key: JUNE_RSS_WARN_MB
+      - key: CODE_BREAKER_RSS_WARN_MB
         value: "350"
-      - key: JUNE_MAX_STORED_CHATS
+      - key: CODE_BREAKER_MAX_STORED_CHATS
         value: "150"
-      - key: JUNE_MAX_MEDIA_MB
+      - key: CODE_BREAKER_MAX_MEDIA_MB
         value: "48"
-      - key: JUNE_HOT_RELOAD
+      - key: CODE_BREAKER_HOT_RELOAD
         value: "false"
