@@ -14,6 +14,21 @@ function paths(root, id = 'a'.repeat(20)) {
   return dirs;
 }
 
+test('explicit no-database mode permits encrypted local storage on a dyno', async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'code-breaker-local-dyno-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const previous = { DYNO: process.env.DYNO, REQUIRE_PERSISTENT_STORAGE: process.env.REQUIRE_PERSISTENT_STORAGE, DATABASE_URL: process.env.DATABASE_URL };
+  process.env.DYNO = 'true'; process.env.REQUIRE_PERSISTENT_STORAGE = 'false'; delete process.env.DATABASE_URL;
+  try {
+    const store = new PersistentStore({ dataDir: root });
+    assert.equal(store.required, false); assert.equal(store.backend, 'local');
+    await store.init(); assert.equal(store.ready, true);
+    await store.put('state', { mode: 'local' }); await store.close();
+  } finally {
+    for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value;
+  }
+});
+
 test('encrypted local store survives a new instance and contains no plaintext credentials', async t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'code-breaker-store-')); t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const store = new PersistentStore({ dataDir: root, backend: 'local' }); await store.init();

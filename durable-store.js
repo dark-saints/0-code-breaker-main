@@ -39,7 +39,7 @@ class PersistentStore {
     this.dataDir = path.resolve(options.dataDir || path.join(__dirname, 'data'));
     this.databaseUrl = options.databaseUrl ?? process.env.DATABASE_URL;
     this.requestedBackend = options.backend || 'auto';
-    this.required = options.required ?? Boolean(process.env.DYNO || process.env.REQUIRE_PERSISTENT_STORAGE === 'true');
+    this.required = options.required ?? (process.env.REQUIRE_PERSISTENT_STORAGE === 'false' ? false : process.env.REQUIRE_PERSISTENT_STORAGE === 'true' ? true : Boolean(process.env.DYNO));
     this.backend = this.requestedBackend === 'auto' ? (this.databaseUrl ? 'postgres' : (this.required ? 'unavailable' : 'local')) : this.requestedBackend;
     this.status = 'not_initialized';
     this.error = this.backend === 'unavailable'

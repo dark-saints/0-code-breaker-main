@@ -26,7 +26,9 @@ const FAILURE = /(?:all\s+three\s+pairing\s+requests\s+failed|pairing\s+(?:code\
 const PAGE = fs.readFileSync(path.join(__dirname, 'pairing.html'), 'utf8');
 const TERMINAL = new Set(['failed', 'expired', 'rate_limited', 'stopped', 'deleted']);
 const ACTIVE = new Set(['starting', 'waiting', 'connected', 'offline', 'reconnecting']);
-const BOT_FILES = ['index.js', 'handler.js', 'database.js', 'package.json', 'commands', 'utils', 'app-state'];
+// Copy only source paths that exist in vendor/bot. App-State lives under commands/App-State;
+// there is no vendor/bot/app-state directory in this distribution.
+const BOT_FILES = ['index.js', 'handler.js', 'database.js', 'package.json', 'commands', 'utils'];
 
 function maskNumber(number) { return !number ? 'Saved session' : number.length < 7 ? '••••' : number.slice(0, 3) + '••••' + number.slice(-3); }
 function publicSession(session, includeDiagnostics = false, exposeCode = true) {

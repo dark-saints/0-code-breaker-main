@@ -36,6 +36,19 @@ test.after(async () => {
   for (const root of new Set([...managers].map(manager => manager.testRoot))) fs.rmSync(root, { recursive: true, force: true });
 });
 
+test('bundled bot provisioning copies the real App-State command tree without a missing root app-state path', async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'code-breaker-provision-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const source = path.join(__dirname, '..');
+  const manager = new PairingManager({ cwd: source, dataDir: path.join(root, 'data'), autoResume: false, requiredStorage: false });
+  const paths = manager.instancePaths('0123456789abcdef0123');
+  const session = { id: '0123456789abcdef0123', ...paths };
+  manager.provision(session);
+  assert.ok(fs.existsSync(path.join(session.cwd, 'bot', 'commands', 'App-State', 'app-state.js')));
+  assert.ok(fs.existsSync(path.join(session.cwd, 'bot', 'index.js')));
+  assert.equal(fs.existsSync(path.join(session.cwd, 'bot', 'app-state')), false);
+});
+
 test('actual WhatsApp code is displayed only for its own instance; logs are redacted', async () => {
   const manager = await setup({ writeNestedCredentials: true });
   const result = manager.pair('254700000001'); assert.equal(result.status, 202);

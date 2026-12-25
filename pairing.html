@@ -20,7 +20,7 @@
 
 <section class="card">
 <h2>Link a WhatsApp device</h2>
-<p class="intro">Generate a real linking code from WhatsApp. No terminal, no commands to type, and no connection is claimed until WhatsApp confirms it.</p>
+<p class="intro">Generate a real linking code from WhatsApp. Only link an account you own, and never share its code. No connection is claimed until WhatsApp confirms it.</p>
 <div class="notice" id="storageNotice"></div>
 <form id="pairForm">
 <label for="number">Your WhatsApp number</label>
@@ -47,7 +47,7 @@
 <div class="stats"><div class="stat"><div class="value" id="connected">0</div><p>Connected</p></div><div class="stat"><div class="value" id="pairing">0</div><p>Linking</p></div><div class="stat"><div class="value" id="failed">0</div><p>Needs attention</p></div></div>
 <div class="meta" id="meta">Loading your devices…</div><div class="instance-list" id="instances"></div>
 </section>
-<footer class="footer"><strong>𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ</strong><br>Official pairing website • Persistent credentials • Independent device lifecycles</footer>
+<footer class="footer"><strong>𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ</strong><br>Pairing website • Encrypted credentials • Storage durability depends on your host</footer>
 </div>
 <script>
 'use strict';
@@ -130,7 +130,8 @@ async function loadDashboard() {
     const data = await readJson(await fetch('/api/dashboard', { cache: 'no-store' }));
     $('connected').textContent = data.counts.connected; $('pairing').textContent = data.counts.pairing; $('failed').textContent = data.counts.failed + data.counts.rateLimited;
     $('meta').innerHTML = 'Storage: <span class="storage-badge ' + (data.persistence === 'error' ? 'error' : '') + '">' + escapeHtml(data.storage.backend === 'postgres' ? 'Heroku Postgres • encrypted' : data.storage.backend) + ' • ' + escapeHtml(data.persistence) + '</span><br>' + escapeHtml(data.botProcesses) + ' running / ' + escapeHtml(data.maxInstances) + ' independent device slots';
-    $('storageNotice').style.display = data.persistence === 'error' ? 'block' : 'none'; $('storageNotice').textContent = data.persistenceError || '';
+    const localStorageWarning = data.storage.backend === 'local' ? 'Credentials are encrypted locally, but host storage may be cleared when an instance restarts or is replaced. You may need to link again.' : '';
+    $('storageNotice').style.display = data.persistence === 'error' || localStorageWarning ? 'block' : 'none'; $('storageNotice').textContent = data.persistenceError || localStorageWarning;
     const rows = data.sessions || [];
     $('instances').innerHTML = rows.length ? rows.map(row => '<div class="instance" data-id="' + row.id + '"><div class="instance-top"><div class="avatar">' + escapeHtml((row.number || '?').slice(0, 2)) + '</div><div class="instance-info"><div class="instance-number">' + escapeHtml(row.number) + '</div><div class="device-id">' + escapeHtml(row.id.slice(0, 8).toUpperCase()) + ' • PORT ' + row.botPort + '</div><div class="state ' + row.state + '">' + escapeHtml(LABELS[row.state] || row.state) + '</div></div><button class="small" data-open="' + row.id + '">Manage</button></div>' + (row.error && row.state !== 'connected' ? '<div class="instance-error">' + escapeHtml(row.error) + '</div>' : '') + (row.credentialsError ? '<div class="instance-error">' + escapeHtml(row.credentialsError) + '</div>' : '') + '</div>').join('') : '<p style="margin-top:15px">No devices yet. Link your first WhatsApp device above.</p>';
     document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => selectInstance(button.dataset.open)));
