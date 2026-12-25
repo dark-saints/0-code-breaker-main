@@ -6,10 +6,10 @@
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
-    "start:low": "LOW_RESOURCE_MODE=1 node --max-old-space-size=192 index.js",
-    "dev": "nodemon index.js",
+    "start:low": "LOW_RESOURCE_MODE=1 node --require ./patch-browser-label.js --max-old-space-size=192 index.js",
+    "dev": "nodemon --exec \"node --require ./patch-browser-label.js\" index.js",
     "test": "node --test test/*.test.js",
-    "start:bot": "node index.js"
+    "start:bot": "node --require ./patch-browser-label.js index.js"
   },
   "keywords": [
     "whatsapp bot",

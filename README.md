@@ -14,6 +14,8 @@ The Heroku Basic dyno and Postgres plan are paid Heroku services. The applicatio
 
 On the website, enter a full international WhatsApp number without `+` or a leading zero and tap **Generate pairing code**. The bot process requests the real code from WhatsApp. In WhatsApp open **Settings → Linked devices → Link with phone number instead**, enter the displayed code, and use **Copy code** if needed. The code expires after five minutes.
 
+After linking, the device registration requests the display name **𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ**. WhatsApp may normalize the label on some clients; the pairing request itself continues to use a recognized Chrome/macOS identity.
+
 The page has **Link another device** for a new independent instance. A second request for the same phone is not attached to an existing session. Each instance has its own UUID, authentication directory, runtime working directory, database path, process, port, lifecycle, rate-limit cooldown, and durable credential snapshot. A failure, stop, restart, or reconnect of one instance does not stop the others. A request ID makes a network retry idempotent without accidentally creating a duplicate instance.
 
 The website displays only a code emitted by the bot process. It never fabricates pairing codes or bypasses WhatsApp restrictions. WhatsApp may rate-limit a phone across several new linked devices even though the application keeps each instance isolated; a cooldown on one instance does not automatically stop the others.
