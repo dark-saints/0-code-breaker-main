@@ -3,264 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071116">
+<meta name="theme-color" content="#071411">
 <meta name="application-name" content="𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ">
-<title>Link a device | 𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ</title>
+<title>𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ | Link WhatsApp</title>
 <style>
-:root{color-scheme:dark;--bg:#071116;--card:#101d23;--field:#09141a;--line:#26383f;--green:#20cf68;--muted:#8b9ba2;--ink:#edf4f5;--red:#ff817d;--amber:#f2c66d}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.page{width:min(100% - 28px,650px);margin:22px auto 38px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:26px 25px;margin-bottom:18px;box-shadow:0 12px 32px #0002}
-h1{font-size:23px;line-height:1.3;margin:0 0 12px;font-weight:720;letter-spacing:-.3px}
-h2{font-size:20px;margin:0 0 7px;letter-spacing:-.3px}
-p{color:var(--muted);line-height:1.6;margin:0}
-.intro{font-size:15px;margin-bottom:25px}
-label{display:block;font-size:14px;font-weight:650;margin-bottom:10px}
-.input-wrap{display:flex;align-items:center;min-height:58px;border:1px solid #34464d;border-radius:13px;background:var(--field);overflow:hidden}
-input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;padding:15px 17px}
-input::placeholder{color:#687a82}
-.hint{font-size:12px;margin-top:10px}
-button{font:inherit;cursor:pointer}
-.primary{width:100%;border:0;border-radius:12px;background:var(--green);color:#04170c;font-size:16px;font-weight:760;padding:17px;margin-top:22px}
-.primary:disabled{opacity:.62;cursor:wait}
-.status{min-height:22px;margin-top:14px;font-size:13px;line-height:1.6;color:var(--red);overflow-wrap:anywhere}
-.status.ok{color:var(--green)}
-.status.waiting{color:var(--amber)}
-.result{display:none;margin-top:17px;padding:20px 16px;border:1px solid #24563c;border-radius:14px;background:#0b2117;text-align:center}
-.result-label{font-size:11px;letter-spacing:2px;font-weight:750;color:#9db0a6}
-.code{font-size:clamp(27px,8vw,38px);font-weight:800;letter-spacing:6px;color:var(--green);margin:13px 0;overflow-wrap:anywhere}
-.code:empty{display:none}
-.result-hint,.connection{font-size:13px;line-height:1.55;color:#b7c7c0}
-.connection{margin-top:12px;overflow-wrap:anywhere}
-.connection.ok{color:var(--green)}
-.connection.error{color:var(--red)}
-.diagnostics{display:none;margin-top:18px;padding:14px;border:1px solid #26383f;border-radius:12px;background:#071116;text-align:left}
-.diagnostics h3{font-size:13px;margin:0 0 9px;color:#cbd8dc}
-.diagnostics pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;margin:0;color:#9eafb5;font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
-.copy{margin-top:16px;padding:11px 19px;border:1px solid #3b5a49;border-radius:10px;background:#122b1e;color:#e4f1e9;font-weight:650}
-.copy:disabled{opacity:.45;cursor:not-allowed}
-.dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:23px}
-.dashboard-head p{margin-top:5px;font-size:14px}
-.refresh{border:0;border-radius:10px;background:#173329;color:#c5ebd3;padding:11px 15px;font-weight:700}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{min-width:0;padding:16px;border:1px solid #24363d;border-radius:13px;background:#09151a}
-.value{font-size:26px;font-weight:780;color:var(--green);letter-spacing:-.6px}
-.stat p{font-size:13px;margin-top:5px}
-.meta{font-size:12px;color:#89999f;margin:19px 0 15px;line-height:1.6}
-.table-head,.session-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid #26363c;font-size:13px}
-.table-head{font-weight:700;color:#94a5aa}
-.session-row{color:#dce5e7}
-.state{font-weight:700;color:#f0a39c;text-align:right}
-.state.connected{color:var(--green)}
-.state.pairing{color:var(--amber)}
-.state.disconnected{color:#b9c7cc}
-.session-error{grid-column:1/-1;color:#b9a0a0;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
-.empty{padding:16px 8px;color:var(--muted);font-size:13px}
-.footer{text-align:center;color:#71838a;font-size:13px;margin-top:24px;overflow-wrap:anywhere}
-.footer strong{color:#b7c5c9}
-@media(max-width:480px){.page{width:calc(100% - 22px);margin-top:14px}.card{padding:23px 20px;border-radius:17px}.dashboard-head{align-items:flex-start}.refresh{padding:10px 12px}.stat{padding:14px}.value{font-size:24px}}
+:root{color-scheme:dark;--bg:#071411;--card:#10211c;--line:#294338;--green:#25d366;--mint:#b6f4cc;--ink:#f2f8f4;--muted:#94aa9f;--red:#ff9990;--amber:#ffd27a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 0,#143e2e 0,transparent 48%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:wait}.page{width:min(100% - 28px,720px);margin:24px auto 36px}.hero{display:flex;align-items:center;gap:15px;margin:0 4px 24px}.logo{width:65px;height:65px;border-radius:19px;object-fit:cover;border:1px solid #65c18b88;box-shadow:0 8px 30px #0005;background:#183e2b}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:800;margin:0 0 7px}.brand{font-size:22px;line-height:1.35;margin:0;letter-spacing:-.5px}.hero p{margin:5px 0 0;font-size:13px;color:var(--muted)}.online{display:inline-flex;gap:6px;align-items:center;font-size:11px;margin-top:8px;color:var(--mint)}.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}.card{border:1px solid var(--line);border-radius:22px;padding:25px 23px;background:linear-gradient(135deg,#14271f,#10201b);box-shadow:0 18px 45px #0002;margin-bottom:18px}h2{font-size:23px;margin:0 0 10px;letter-spacing:-.5px}h3{font-size:16px;margin:0}p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}.intro{margin-bottom:22px}.notice{display:none;padding:12px 14px;border-radius:11px;margin:14px 0;font-size:12px;line-height:1.6;color:var(--amber);background:#47391433;border:1px solid #b5933d55}label{display:block;font-size:13px;font-weight:700;margin-bottom:9px}.input-wrap{border:1px solid #3b5e4e;border-radius:13px;background:#081610;overflow:hidden}input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:17px;padding:17px}input::placeholder{color:#6c8277}input:focus{border-color:var(--green)}.hint{font-size:12px;margin-top:9px}.primary{width:100%;margin-top:19px;padding:17px;border:0;border-radius:13px;background:var(--green);color:#06150b;font-weight:800;font-size:16px;box-shadow:0 5px 20px #25d36622}.primary:hover:not(:disabled){filter:brightness(1.1)}.status{font-size:13px;line-height:1.6;margin-top:14px;min-height:20px;overflow-wrap:anywhere;color:var(--red)}.status.ok{color:var(--green)}.status.waiting{color:var(--amber)}.steps{display:grid;gap:9px;margin-top:19px;padding-top:17px;border-top:1px solid var(--line)}.step{display:flex;gap:10px;color:var(--muted);font-size:12px;line-height:1.55}.num{width:21px;height:21px;flex:none;border-radius:50%;background:#25d36615;color:var(--green);display:grid;place-items:center;font-weight:800;font-size:11px}.device-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.device-id{font:11px ui-monospace,monospace;color:var(--muted)}.result{display:none;text-align:center;margin-top:19px;padding:22px 15px;border:1px solid #2e5a3e;border-radius:15px;background:#092214}.code{font-size:clamp(28px,8vw,39px);letter-spacing:7px;color:var(--green);font-weight:850;margin:12px 0 15px;user-select:all;overflow-wrap:anywhere}.code:empty{display:none}.result p{color:#bbd5c5;font-size:12px}.code-timer{color:var(--amber)!important;margin-top:9px!important}.copy{border:1px solid #497757;border-radius:10px;background:#173d26;color:var(--mint);padding:12px 24px;font-weight:700;margin-top:15px}.copy:disabled{opacity:.4}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.small{border:1px solid #355144;border-radius:9px;background:#1a3025;color:#c3d8ca;padding:10px 13px;font-size:12px;font-weight:650}.danger{color:var(--red);background:transparent;border-color:#664035}.diagnostics{margin-top:16px;border:1px solid var(--line);border-radius:11px;background:#06120d;padding:13px;text-align:left;display:none}.diagnostics h4{font-size:11px;margin:0 0 9px;color:#aabfb2}.diagnostics pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.6 ui-monospace,monospace;color:#9ab4a4;max-height:230px;overflow:auto}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{border:1px solid #294338;border-radius:13px;background:#0b1b13;padding:14px}.value{font-size:25px;font-weight:800;color:var(--green)}.stat p{font-size:11px;margin-top:3px}.meta{font-size:11px;line-height:1.6;color:#849c8e;overflow-wrap:anywhere}.refresh{border:1px solid #345746;border-radius:9px;background:#163326;color:var(--mint);padding:10px 13px;font-size:12px}.instance-list{margin-top:15px}.instance{padding:17px 0;border-top:1px solid var(--line)}.instance-top{display:flex;align-items:center;gap:11px}.avatar{width:37px;height:37px;border-radius:50%;background:#21452f;display:grid;place-items:center;color:var(--green);font-weight:800;font-size:13px}.instance-info{min-width:0;flex:1}.instance-number{font-size:14px;font-weight:700;overflow-wrap:anywhere}.state{font-size:11px;margin-top:3px;color:var(--amber);font-weight:700}.state.connected{color:var(--green)}.state.offline,.state.stopped{color:#b5c6bb}.state.rate_limited,.state.failed{color:var(--red)}.instance-error{font-size:11px;line-height:1.6;color:#b9a79c;margin-top:11px;overflow-wrap:anywhere}.storage-badge{display:inline-block;font-size:11px;padding:4px 8px;border-radius:20px;border:1px solid #3b5c47;color:var(--mint);margin-top:9px}.storage-badge.error{border-color:#794a3f;color:var(--red)}.footer{text-align:center;color:#60786a;font-size:11px;margin-top:23px;line-height:1.7}.footer strong{color:#a4b9ab}@media(max-width:480px){.page{width:calc(100% - 22px);margin-top:16px}.card{padding:22px 19px;border-radius:18px}.brand{font-size:19px}.logo{width:55px;height:55px;border-radius:16px}.stats{gap:8px}.stat{padding:12px 10px}.value{font-size:22px}.device-head{align-items:flex-start}}
 </style>
 </head>
 <body>
 <div class="page">
+<header class="hero">
+<img class="logo" src="https://u.pone.rs/nyufvtqx.jpeg" alt="𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ logo" referrerpolicy="no-referrer">
+<div><div class="eyebrow">WHATSAPP • MULTI-DEVICE</div><h1 class="brand">𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ</h1><p>Your code. Your device. Your bot.</p><span class="online"><span class="dot"></span> Pairing service online</span></div>
+</header>
+
 <section class="card">
-  <h1>𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ</h1>
-  <p class="intro">Link WhatsApp using the code returned by your bot. No simulated codes, and no connection is claimed before WhatsApp confirms it.</p>
-  <form id="pairForm">
-    <label for="number">WhatsApp number</label>
-    <div class="input-wrap"><input id="number" name="number" type="tel" inputmode="numeric" autocomplete="tel" placeholder="2547XXXXXXXX" required maxlength="16" aria-label="WhatsApp number with country code"></div>
-    <p class="hint">Include the country code, without + or a leading zero.</p>
-    <button class="primary" id="submit" type="submit">Generate code</button>
-  </form>
-  <div class="status" id="status" role="status" aria-live="polite"></div>
-  <section class="result" id="result" aria-live="polite">
-    <div class="result-label">ACTUAL WHATSAPP LINKING CODE</div>
-    <div class="code" id="code"></div>
-    <p class="result-hint">In WhatsApp, open <strong>Settings → Linked devices → Link with phone number instead</strong>, then enter this code. Codes expire after 5 minutes.</p>
-    <div class="connection" id="connection"></div>
-    <button class="copy" id="copy" type="button" disabled>Copy code</button>
-    <div class="diagnostics" id="diagnostics"><h3>Pairing diagnostics (sensitive values redacted)</h3><pre id="diagnosticLines">Waiting for bot output…</pre></div>
-  </section>
+<h2>Link a WhatsApp device</h2>
+<p class="intro">Generate a real linking code from WhatsApp. No terminal, no commands to type, and no connection is claimed until WhatsApp confirms it.</p>
+<div class="notice" id="storageNotice"></div>
+<form id="pairForm">
+<label for="number">Your WhatsApp number</label>
+<div class="input-wrap"><input id="number" type="tel" inputmode="numeric" autocomplete="tel" placeholder="2547XXXXXXXX" maxlength="16" required aria-label="WhatsApp number with country code"></div>
+<p class="hint">International format, including country code. Without + or a leading zero.</p>
+<button class="primary" id="submit" type="submit">Generate pairing code</button>
+</form>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="steps"><div class="step"><span class="num">1</span><span>Tap Generate pairing code and wait for the code from WhatsApp.</span></div><div class="step"><span class="num">2</span><span>Open WhatsApp → Settings → Linked devices → Link with phone number instead.</span></div><div class="step"><span class="num">3</span><span>Enter the code and copy it with the button. Each request creates a separate device.</span></div></div>
+</section>
+
+<section class="card" id="pairingCard" hidden>
+<div class="device-head"><div><h3 id="currentNumber">This device</h3><div class="device-id" id="currentId"></div></div><button class="small" id="newDevice" type="button">Link another device</button></div>
+<section class="result" id="result" aria-live="polite">
+<div class="eyebrow">ACTUAL CODE FROM WHATSAPP</div><div class="code" id="code"></div><p>WhatsApp → Settings → Linked devices → Link with phone number instead</p><p class="code-timer" id="codeTimer"></p><button class="copy" id="copy" type="button" disabled>Copy code</button>
+<div class="connection" id="connection"></div>
+</section>
+<div class="actions"><button class="small" id="reconnect" type="button">Reconnect this device</button><button class="small" id="stopDevice" type="button">Stop this device</button><button class="small danger" id="deleteDevice" type="button">Delete this device</button></div>
+<div class="diagnostics" id="diagnostics"><h4>THIS DEVICE'S DIAGNOSTICS • SENSITIVE VALUES REDACTED</h4><pre id="diagnosticLines">Waiting for bot output…</pre></div>
 </section>
 
 <section class="card">
-  <div class="dashboard-head">
-    <div><h2>Bot dashboard</h2><p>Persisted session states and bot health.</p></div>
-    <button class="refresh" id="refresh" type="button">Refresh</button>
-  </div>
-  <div class="stats">
-    <div class="stat"><div class="value" id="connected">0</div><p>Connected</p></div>
-    <div class="stat"><div class="value" id="pairing">0</div><p>Starting / awaiting code</p></div>
-    <div class="stat"><div class="value" id="failed">0</div><p>Failed</p></div>
-    <div class="stat"><div class="value" id="memory">—</div><p>Memory</p></div>
-  </div>
-  <div class="stats" style="margin-top:12px">
-    <div class="stat"><div class="value" id="rateLimited">0</div><p>Rate-limited (cooling down)</p></div>
-    <div class="stat"><div class="value" id="disconnected">0</div><p>Disconnected / expired</p></div>
-  </div>
-  <div class="meta" id="meta">𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ · Loading status…</div>
-  <div class="table-head"><span>Number</span><span>Status</span></div>
-  <div id="sessions"><div class="empty">No pairing sessions yet.</div></div>
+<div class="device-head"><div><h2>Your independent bots</h2><p>Each bot has its own process, credentials and saved state.</p></div><button class="refresh" id="refresh" type="button">Refresh</button></div>
+<div class="stats"><div class="stat"><div class="value" id="connected">0</div><p>Connected</p></div><div class="stat"><div class="value" id="pairing">0</div><p>Linking</p></div><div class="stat"><div class="value" id="failed">0</div><p>Needs attention</p></div></div>
+<div class="meta" id="meta">Loading your devices…</div><div class="instance-list" id="instances"></div>
 </section>
-<div class="footer"><strong>𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ</strong></div>
+<footer class="footer"><strong>𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ</strong><br>Official pairing website • Persistent credentials • Independent device lifecycles</footer>
 </div>
 <script>
 'use strict';
-const form = document.getElementById('pairForm');
-const button = document.getElementById('submit');
-const statusBox = document.getElementById('status');
-const result = document.getElementById('result');
-const codeBox = document.getElementById('code');
-const copyButton = document.getElementById('copy');
-const connection = document.getElementById('connection');
-const diagnostics = document.getElementById('diagnostics');
-const diagnosticLines = document.getElementById('diagnosticLines');
-let pollTimer = null;
-let dashboardTimer = null;
-let currentSession = null;
-let requestGeneration = 0;
-let polling = false;
-let retryTimer = null;
-
+const $ = id => document.getElementById(id);
+const form = $('pairForm'), submit = $('submit');
+const statusBox = $('status'), codeBox = $('code'), copyButton = $('copy');
+const current = { id: null, data: null };
+let pollTimer = null, refreshTimer = null, retryTimer = null, polling = false, generation = 0;
+const LABELS = { connected: 'Connected', starting: 'Starting device', waiting: 'Awaiting WhatsApp', reconnecting: 'Restoring credentials', restoring: 'Preparing device', rate_limited: 'Cooling down', expired: 'Code expired', failed: 'Pairing failed', offline: 'Disconnected', stopped: 'Stopped' };
 function setStatus(message, kind = 'error') { statusBox.textContent = message || ''; statusBox.className = 'status ' + kind; }
-function stopPolling() { if (pollTimer) clearInterval(pollTimer); pollTimer = null; polling = false; }
-function stopRetry() { if (retryTimer) clearInterval(retryTimer); retryTimer = null; }
-function setCode(code) { codeBox.textContent = code || ''; copyButton.disabled = !code; }
-function showDiagnostics(lines) {
-  if (!Array.isArray(lines) || !lines.length) return;
-  diagnostics.style.display = 'block';
-  diagnosticLines.textContent = lines.join('\n');
-  diagnosticLines.scrollTop = diagnosticLines.scrollHeight;
+function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+function stopTimers() { clearInterval(pollTimer); clearInterval(retryTimer); pollTimer = retryTimer = null; }
+async function readJson(response) { const raw = await response.text(); let data; try { data = JSON.parse(raw); } catch { throw new Error('The server returned an unexpected response. Confirm Heroku is running the web dyno (node server.js).'); } if (!response.ok) { data.httpStatus = response.status; throw Object.assign(new Error(data.error || 'Request failed.'), data); } return data; }
+async function post(url, body, requestId) {
+  // The same instance/request ID makes a network retry idempotent, not another bot.
+  for (let attempt = 0; attempt < 2; attempt++) try {
+    return await readJson(await fetch(url, { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...body, idempotencyKey: requestId }) }));
+  } catch (error) { if (error.httpStatus || attempt === 1) throw error; await new Promise(resolve => setTimeout(resolve, 500)); }
 }
-function setConnection(message, kind = '') { connection.textContent = message || ''; connection.className = 'connection ' + kind; }
-async function readJson(response) {
-  const raw = await response.text();
-  let data;
-  try { data = JSON.parse(raw); }
-  catch { throw new Error('The pairing server returned HTML instead of JSON. Check that Heroku is running server.js (Procfile: web: node server.js).'); }
-  if (!response.ok && response.status !== 409 && response.status !== 429) throw new Error(data.error || 'Pairing request failed.');
-  return { data, response };
+function copyText(value) {
+  return navigator.clipboard.writeText(value).then(() => setStatus('Code copied. Enter it in WhatsApp Linked Devices.', 'ok')).catch(() => setStatus('Press and hold the code to copy it.', 'waiting'));
+}
+function showCurrent(data) {
+  if (!data || data.id !== current.id) return;
+  current.data = data; $('pairingCard').hidden = false; $('currentNumber').textContent = data.number || 'Saved device'; $('currentId').textContent = 'DEVICE ' + data.id.slice(0, 8).toUpperCase();
+  codeBox.textContent = data.code || ''; copyButton.disabled = !data.code;
+  $('result').style.display = ['starting','waiting','reconnecting','restoring','connected','rate_limited','failed','expired','offline','stopped'].includes(data.state) ? 'block' : 'none';
+  $('reconnect').disabled = data.state === 'connected' || data.state === 'starting' || data.state === 'waiting' || Boolean(data.retryAt > Date.now());
+  $('stopDevice').disabled = !data.processRunning;
+  if (data.diagnostics) { $('diagnostics').style.display = 'block'; $('diagnosticLines').textContent = data.diagnostics.join('\n'); $('diagnosticLines').scrollTop = $('diagnosticLines').scrollHeight; }
+  if (data.retryAt > Date.now()) countdown(data.retryAt); else if (retryTimer) { clearInterval(retryTimer); retryTimer = null; }
+  const expires = data.code && data.expiresAt ? Math.max(0, Math.ceil((data.expiresAt - Date.now()) / 1000)) : 0;
+  $('codeTimer').textContent = expires ? 'Code expires in ' + Math.floor(expires / 60) + ':' + String(expires % 60).padStart(2, '0') : '';
+  $('connection').textContent = data.error || '';
+  switch (data.state) {
+    case 'starting': case 'restoring': case 'reconnecting': setStatus('Starting this device. Waiting for the real code from WhatsApp…', 'waiting'); break;
+    case 'waiting': setStatus('Real code received. Enter it in WhatsApp Linked Devices before it expires.', 'ok'); break;
+    case 'connected': setStatus('WhatsApp confirmed this device. Credentials saved: ' + (data.credentialsSavedAt ? new Date(data.credentialsSavedAt).toLocaleTimeString() : 'saving…'), 'ok'); stopTimers(); loadDashboard(); break;
+    case 'rate_limited': setStatus(data.error, 'error'); loadDashboard(); break;
+    default: setStatus(data.error || 'This device is not pairing. Reconnect it or link a new device.', data.state === 'offline' ? 'waiting' : 'error'); stopTimers(); loadDashboard();
+  }
+}
+async function checkCurrent() {
+  if (!current.id || polling) return; polling = true;
+  try { const data = await readJson(await fetch('/api/session/' + current.id, { cache: 'no-store' })); showCurrent(data); }
+  catch (error) { if (error.httpStatus !== 404) setStatus(error.message, 'waiting'); }
+  finally { polling = false; }
+}
+function selectInstance(id) {
+  generation++; stopTimers(); current.id = id; current.data = null;
+  showCurrent({ id, state: 'restoring', diagnostics: [], number: 'Loading device…' });
+  checkCurrent(); pollTimer = setInterval(checkCurrent, 1500); $('pairingCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function countdown(retryAt) {
-  stopRetry();
-  const update = () => {
-    const seconds = Math.max(0, Math.ceil((retryAt - Date.now()) / 1000));
-    if (!seconds) { stopRetry(); setStatus('Cooldown finished. You can request a new code.', 'ok'); return; }
-    const minutes = Math.floor(seconds / 60), rest = seconds % 60;
-    setStatus('WhatsApp rate-limited pairing. Retry in ' + minutes + 'm ' + String(rest).padStart(2, '0') + 's. Existing credentials are retained; no repeated requests are being sent.', 'waiting');
-  };
-  update(); retryTimer = setInterval(update, 1000);
+  clearInterval(retryTimer);
+  const tick = () => { const seconds = Math.max(0, Math.ceil((retryAt - Date.now()) / 1000)); if (!seconds) { clearInterval(retryTimer); retryTimer = null; setStatus('Cooldown finished. Reconnect this device; other devices were never stopped.', 'ok'); return; } setStatus('WhatsApp rate-overlimit on this device. Retry in ' + Math.floor(seconds / 60) + 'm ' + String(seconds % 60).padStart(2, '0') + 's. Other devices continue independently.', 'waiting'); };
+  tick(); retryTimer = setInterval(tick, 1000);
 }
-function applySession(data) {
-  showDiagnostics(data.diagnostics);
-  if (data.code) { setCode(data.code); result.style.display = 'block'; }
-  switch (data.state) {
-    case 'starting':
-      setStatus('Bot process is starting. Waiting for the actual code from WhatsApp…', 'waiting');
-      setConnection('Requesting a code from WhatsApp…');
-      result.style.display = 'block';
-      break;
-    case 'waiting':
-      if (!data.code) { setStatus('The bot is awaiting a real code. Check diagnostics.', 'waiting'); break; }
-      setStatus('Actual code received. Enter it in WhatsApp before it expires.', 'ok');
-      setConnection('Waiting for WhatsApp to finish linking…');
-      break;
-    case 'connected':
-      setCode(null);
-      setConnection('✓ WhatsApp confirmed the connection. Saved credentials are retained.', 'ok');
-      setStatus('Connected. The bot is running with persistent credentials.', 'ok');
-      stopPolling(); loadDashboard();
-      break;
-    case 'rate_limited':
-      setCode(null); result.style.display = 'block'; diagnostics.style.display = 'block';
-      setConnection(data.error || 'WhatsApp rate-limited the pairing request.', 'error');
-      if (data.retryAt) countdown(data.retryAt); else setStatus(data.error || 'Pairing rate-limited.');
-      stopPolling(); loadDashboard();
-      break;
-    case 'failed':
-    case 'expired':
-    case 'offline':
-    case 'unknown':
-      setCode(null); result.style.display = 'block'; diagnostics.style.display = 'block';
-      setConnection(data.error || 'This session is no longer pairing. Generate a new code.', 'error');
-      setStatus(data.error || 'No successful connection was reported.', data.state === 'offline' ? 'waiting' : 'error');
-      stopPolling(); loadDashboard();
-      break;
-    default:
-      setStatus('Unknown session state. Refresh the dashboard.', 'waiting');
-  }
-}
-async function checkSession(id) {
-  if (polling || id !== currentSession) return;
-  polling = true;
-  try {
-    const { data } = await readJson(await fetch('/api/session/' + encodeURIComponent(id), { cache: 'no-store' }));
-    if (id === currentSession) applySession(data);
-  } catch (error) {
-    // A brief deployment/network blip must not erase the actual code or stop
-    // the entire session permanently. The bot continues independently.
-    if (id === currentSession) setStatus(error.message, 'waiting');
-  } finally { polling = false; }
-}
-function pollSession(id) {
-  stopPolling(); currentSession = id;
-  pollTimer = setInterval(() => checkSession(id), 1500);
-  checkSession(id);
-}
+async function reconnect() { if (!current.id) return; try { const data = await post('/api/instances/' + current.id + '/reconnect', {}, 'retry-' + current.id + '-' + Date.now()); selectInstance(data.id); } catch (error) { if (error.retryAt) countdown(error.retryAt); else setStatus(error.message); } }
 form.addEventListener('submit', async event => {
-  event.preventDefault(); stopRetry(); stopPolling();
-  const generation = ++requestGeneration;
-  const number = document.getElementById('number').value.replace(/\D/g, '');
-  if (number.length < 8 || number.length > 15 || number.startsWith('0')) { setStatus('Enter a valid number with country code, without a leading zero.'); return; }
-  currentSession = null; setCode(null); result.style.display = 'none';
-  diagnostics.style.display = 'none'; diagnosticLines.textContent = 'Waiting for bot startup output…';
-  button.disabled = true; button.textContent = 'Starting…';
-  setStatus('Starting the bot and requesting a code from WhatsApp…', 'waiting');
+  event.preventDefault();
+  const number = $('number').value.replace(/\D/g, '');
+  if (number.length < 8 || number.length > 15 || number.startsWith('0')) return setStatus('Enter the full number with country code, without a leading zero.');
+  const requestGeneration = ++generation; stopTimers(); submit.disabled = true; submit.textContent = 'Starting your device…'; setStatus('Requesting a real pairing code from WhatsApp…', 'waiting');
+  const requestId = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)).replace(/-/g, '');
   try {
-    const { data, response } = await readJson(await fetch('/api/pair', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ number }) }));
-    if (generation !== requestGeneration) return;
-    if (response.status === 429) {
-      countdown(Number(data.retryAt) || Date.now() + 1000 * (Number(data.retryAfterSeconds) || 60));
-      diagnostics.style.display = 'block'; loadDashboard(); return;
-    }
-    if (!data.session) throw new Error(data.error || 'The server did not return a session.');
-    if (response.status === 409) setStatus(data.error || 'Using the existing pairing session.', 'waiting');
-    else setStatus('Requesting the actual linking code…', 'waiting');
-    pollSession(data.session);
-    if (data.code) applySession({ state: data.state || 'waiting', code: data.code });
-  } catch (error) {
-    if (generation === requestGeneration) setStatus(error.message);
-  } finally {
-    button.disabled = false; button.textContent = 'Generate code';
-  }
+    const data = await post('/api/pair', { number }, requestId);
+    if (requestGeneration !== generation) return;
+    if (data.retryAt) { countdown(data.retryAt); loadDashboard(); return; }
+    $('pairingCard').hidden = false; selectInstance(data.id); $('number').value = '';
+  } catch (error) { if (requestGeneration === generation) { if (error.retryAt) countdown(error.retryAt); else setStatus(error.message); } }
+  finally { submit.disabled = false; submit.textContent = 'Generate pairing code'; }
 });
-copyButton.addEventListener('click', async () => {
-  if (!codeBox.textContent) return;
-  try { await navigator.clipboard.writeText(codeBox.textContent); setStatus('Code copied.', 'ok'); }
-  catch { setStatus('Select and copy the code manually.', 'waiting'); }
-});
-function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+copyButton.addEventListener('click', () => { if (codeBox.textContent) copyText(codeBox.textContent); });
+$('newDevice').addEventListener('click', () => { generation++; stopTimers(); current.id = null; $('pairingCard').hidden = true; $('number').focus(); setStatus('Enter the same or a different number to link another independent device.', 'waiting'); });
+$('reconnect').addEventListener('click', reconnect); $('stopDevice').addEventListener('click', async () => { try { await post('/api/instances/' + current.id + '/stop', {}, 'stop-' + Date.now()); checkCurrent(); } catch (error) { setStatus(error.message); } });
+$('deleteDevice').addEventListener('click', async () => { if (!current.id || !confirm('Delete this device and its saved credentials? Other bots will not be affected. You can remove it in WhatsApp Linked Devices too.')) return; try { await readJson(await fetch('/api/instances/' + current.id, { method: 'DELETE' })); generation++; stopTimers(); current.id = null; $('pairingCard').hidden = true; loadDashboard(); setStatus('This device was deleted. Other devices continue independently.', 'ok'); } catch (error) { setStatus(error.message); } });
 async function loadDashboard() {
   try {
-    const { data } = await readJson(await fetch('/api/dashboard', { cache: 'no-store' }));
-    for (const key of ['connected', 'pairing', 'failed', 'rateLimited', 'disconnected']) document.getElementById(key).textContent = data.counts[key] || 0;
-    document.getElementById('memory').textContent = data.memoryMb + ' MB';
-    const mins = Math.floor(data.uptimeSeconds / 60);
-    document.getElementById('meta').textContent = '𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ · uptime ' + mins + 'm · ' + (data.persistence === 'error' ? (data.persistenceError || 'metadata persistence error') : 'metadata persistence enabled') + ' · updated ' + new Date().toLocaleTimeString();
+    const data = await readJson(await fetch('/api/dashboard', { cache: 'no-store' }));
+    $('connected').textContent = data.counts.connected; $('pairing').textContent = data.counts.pairing; $('failed').textContent = data.counts.failed + data.counts.rateLimited;
+    $('meta').innerHTML = 'Storage: <span class="storage-badge ' + (data.persistence === 'error' ? 'error' : '') + '">' + escapeHtml(data.storage.backend === 'postgres' ? 'Heroku Postgres • encrypted' : data.storage.backend) + ' • ' + escapeHtml(data.persistence) + '</span><br>' + escapeHtml(data.botProcesses) + ' running / ' + escapeHtml(data.maxInstances) + ' independent device slots';
+    $('storageNotice').style.display = data.persistence === 'error' ? 'block' : 'none'; $('storageNotice').textContent = data.persistenceError || '';
     const rows = data.sessions || [];
-    document.getElementById('sessions').innerHTML = rows.length ? rows.map(row =>
-      '<div class="session-row"><span>' + escapeHtml(row.number) + '</span><span class="state ' + escapeHtml(row.state) + '">' + escapeHtml(row.state) + '</span>' +
-      (row.error && row.state !== 'connected' && row.state !== 'pairing' ? '<div class="session-error">' + escapeHtml(row.error) + '</div>' : '') + '</div>'
-    ).join('') : '<div class="empty">No pairing sessions yet.</div>';
-    // Never display a code belonging to a different phone or another user's
-    // dashboard row. Only the current session's own status response sets it.
-  } catch { document.getElementById('meta').textContent = 'Dashboard status is temporarily unavailable.'; }
+    $('instances').innerHTML = rows.length ? rows.map(row => '<div class="instance" data-id="' + row.id + '"><div class="instance-top"><div class="avatar">' + escapeHtml((row.number || '?').slice(0, 2)) + '</div><div class="instance-info"><div class="instance-number">' + escapeHtml(row.number) + '</div><div class="device-id">' + escapeHtml(row.id.slice(0, 8).toUpperCase()) + ' • PORT ' + row.botPort + '</div><div class="state ' + row.state + '">' + escapeHtml(LABELS[row.state] || row.state) + '</div></div><button class="small" data-open="' + row.id + '">Manage</button></div>' + (row.error && row.state !== 'connected' ? '<div class="instance-error">' + escapeHtml(row.error) + '</div>' : '') + (row.credentialsError ? '<div class="instance-error">' + escapeHtml(row.credentialsError) + '</div>' : '') + '</div>').join('') : '<p style="margin-top:15px">No devices yet. Link your first WhatsApp device above.</p>';
+    document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => selectInstance(button.dataset.open)));
+  } catch { $('meta').textContent = 'Dashboard temporarily unavailable. Your running bots are unaffected.'; }
 }
-document.getElementById('refresh').addEventListener('click', loadDashboard);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadDashboard(); if (currentSession) checkSession(currentSession); } });
-loadDashboard();
-dashboardTimer = setInterval(loadDashboard, 8000);
+$('refresh').addEventListener('click', loadDashboard);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadDashboard(); checkCurrent(); } });
+loadDashboard(); refreshTimer = setInterval(loadDashboard, 7000);
 </script>
 </body>
 </html>

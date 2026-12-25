@@ -1,58 +1,63 @@
 # 𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ
 
-A WhatsApp MD-style multi-command bot built on Baileys, with a dark, mobile-first pairing website and a persistent pairing dashboard.
+A WhatsApp MD-style multi-command bot built on Baileys, with an automatic mobile pairing website and genuinely independent bot-device processes.
+
+## Deploy with one click
+
+[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy?template=https://github.com/dark-saints/0-code-breaker-main)
+
+Click the button, choose an app name and region, then submit the Heroku form. The manifest provisions one Basic web dyno and Heroku Postgres Essential-0 for durable encrypted instance storage. After Heroku finishes, press **View**. The pairing website opens automatically at `/`; ordinary users do not need a terminal or manual process commands.
+
+The Heroku Basic dyno and Postgres plan are paid Heroku services. The application deliberately does not claim that either the dyno or the database is free. One web dyno is used because Eco/Basic process-type limits do not provide shared storage between multiple dynos. The supervisor runs up to three independent bot subprocesses inside that dyno by default; memory use and WhatsApp's own linked-device limits still apply.
 
 ## Pair a device
 
-Start the service with `npm start`. Open the deployed application at `/` or `/pair`, enter the full international WhatsApp number **without `+` or a leading zero**, and tap **Generate code**.
+On the website, enter a full international WhatsApp number without `+` or a leading zero and tap **Generate pairing code**. The bot process requests the real code from WhatsApp. In WhatsApp open **Settings → Linked devices → Link with phone number instead**, enter the displayed code, and use **Copy code** if needed. The code expires after five minutes.
 
-In WhatsApp open **Settings → Linked devices → Link with phone number instead** and enter the real code shown by the website. The site displays only codes returned by the bot; it never fabricates a code. Codes expire after five minutes. A connection is reported only after WhatsApp reports a successful login/connection.
+The page has **Link another device** for a new independent instance. A second request for the same phone is not attached to an existing session. Each instance has its own UUID, authentication directory, runtime working directory, database path, process, port, lifecycle, rate-limit cooldown, and durable credential snapshot. A failure, stop, restart, or reconnect of one instance does not stop the others. A request ID makes a network retry idempotent without accidentally creating a duplicate instance.
 
-The existing bot startup, command handlers, plugins, dependency package names, authentication flow and configuration variables are preserved. The internal June-prefixed library identifiers and `JUNE_*` configuration aliases remain for compatibility with the production bot; renaming them would break imports and existing deployments. All user-facing project branding uses the official name.
+The website displays only a code emitted by the bot process. It never fabricates pairing codes or bypasses WhatsApp restrictions. WhatsApp may rate-limit a phone across several new linked devices even though the application keeps each instance isolated; a cooldown on one instance does not automatically stop the others.
 
-## Pairing reliability
+## Production persistence
 
-- Credential directories exist before the bot launches. Filesystem write preflight also creates missing parent directories before Baileys saves keys, including the bundled bot's asynchronous auth-store writes.
-- `JUNE_SESSION_DIR` and `CODE_BREAKER_SESSION_DIR` point the bot at a stable per-attempt directory under the data directory. Operator-provided `SESSION_ID` values are retained, not deleted.
-- One active bot process is allowed by default (`MAX_PAIRING_SESSIONS=1`). A second request for the same phone attaches to its existing session; another running phone is rejected until the first finishes. Configure a higher limit only when the deployment has enough memory.
-- `rate-overlimit` and HTTP 429 output enter an explicit rate-limited state. No automatic retry storm is generated. The dashboard exposes the retry time; a default ten-minute cooldown grows for repeated rate-limit responses. An explicit `Retry-After` value is respected with a 60-second safety minimum.
-- Failed, disconnected, expired and offline sessions have distinct dashboard counts. A process exit does not mark a phone connected. A restart never leaves an impossible `active` child-process state.
-- Pairing metadata is saved atomically to `data/pairing/sessions.json` with restricted permissions. No database is required. A real successful connection's credential files remain in the configured session directory.
-- On startup, the service attempts one reconnect if a saved `SESSION_ID` (environment or project `.env`) or a previously connected session exists. Set `AUTO_RESUME=false` to disable that startup reconnect. No extra bot is started just to view the website.
+Heroku's dyno filesystem is temporary and must not be used as permanent credential storage. When `DATABASE_URL` is available, the supervisor creates one `code_breaker_instances` key-value table and stores each instance snapshot under its own key. Snapshots are compressed and encrypted with AES-256-GCM using `CREDENTIAL_ENCRYPTION_KEY`; authentication files and bot runtime state are never stored in plaintext in Postgres. Each snapshot is versioned and written with a serialized optimistic-concurrency check.
 
-## Persistent storage
+The application refuses new pairing in a production dyno when durable storage is unavailable instead of silently losing credentials. Heroku's generated `CREDENTIAL_ENCRYPTION_KEY` and Postgres `DATABASE_URL` are supplied by `app.json`. Do not commit `.env`, session files, database exports, pairing codes, or any secret. Rotate any previously exposed GitHub token outside this repository.
 
-Use a persistent volume for the data directory when the hosting platform supports one. For Heroku, set `CODE_BREAKER_DATA_DIR` to a mounted persistent path and/or use the bot's existing remote `SESSION_ID` authentication. Heroku's ephemeral filesystem does not preserve local files across dyno replacement. No Postgres add-on is required by this project. Set the remote session handle as a secret config variable; never commit `.env`.
+For local development, the service uses an encrypted JSON store under `data/` only when `DYNO` and `REQUIRE_PERSISTENT_STORAGE` do not require an external database. That local fallback is for tests and a machine with durable storage; it is not a solution for a bare Heroku dyno.
 
-The production bot can also save its remote handle to the project `.env`; the service reads that `SESSION_ID` on restart. Protect that file and never commit it. Successful local credential persistence survives an ordinary process restart in the same container/volume.
+## Preserved bot functionality
+
+The existing command source, plugins, Baileys dependency, configuration aliases and startup compatibility identifiers are preserved. The production command source is vendored under `vendor/bot` so deployment does not depend on a private remote download during startup. Internal compatibility names such as `JUNE_*` remain where the original command implementation requires them; website, dashboard, deployment metadata and user-facing project identity use the official name **𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ**.
+
+The filesystem preflight creates nested credential directories before synchronous, callback and promise writes. It also notifies the supervisor after successful instance-scoped auth changes. On connection, process exit, and shutdown, the supervisor saves that instance's own encrypted snapshot. On restart, each saved instance restores its own snapshot before its own process is launched.
 
 ## Configuration
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `PORT` | `5000` | Pairing website HTTP port |
-| `BOT_PORT` | `PORT + 1` | First port for the bot's own keep-alive server |
-| `CODE_BREAKER_DATA_DIR` | `./data` | Credential and pairing metadata root |
-| `JUNE_SESSION_DIR` | Generated auth path | Existing production auth-directory override |
-| `SESSION_ID` | Empty / `.env` | Existing remote session handle |
-| `PAIRING_START_TIMEOUT_MS` | `120000` | Startup wait before reporting no real code |
-| `PAIRING_CODE_TTL_MS` | `300000` | Actual code expiry |
-| `PAIRING_RATE_COOLDOWN_MS` | `600000` | Base WhatsApp rate-limit cooldown |
-| `MAX_PAIRING_SESSIONS` | `1` | Maximum concurrently running bot processes |
-| `AUTO_RESUME` | `true` | Reconnect saved credentials once on startup |
-| `OWNER_NUMBER`, `PAIRING_NUMBER`, `OPENWEATHER_API_KEY` | Existing values | Preserved bot configuration |
-| `JUNE_RSS_WARN_MB`, `JUNE_MAX_STORED_CHATS`, `JUNE_MAX_MEDIA_MB`, `JUNE_HOT_RELOAD` | Existing bot defaults | Preserved memory/runtime configuration |
+| `PORT` | `5000` | Pairing website port |
+| `BOT_PORT` | `PORT + 1` | First per-instance bot port |
+| `DATABASE_URL` | Heroku Postgres | Durable encrypted instance store |
+| `CREDENTIAL_ENCRYPTION_KEY` | generated by Heroku | AES-256-GCM key material |
+| `CODE_BREAKER_DATA_DIR` | `./data` | Local metadata and temporary instance root |
+| `MAX_INSTANCES` | `3` | Maximum retained independent devices |
+| `AUTO_RESUME` | `true` | Restore saved instances at startup |
+| `REQUIRE_PERSISTENT_STORAGE` | production manifest `true` | Refuse pairing if durable storage is unavailable |
+| `PAIRING_START_TIMEOUT_MS` | `120000` | Time before reporting no real code |
+| `PAIRING_CODE_TTL_MS` | `300000` | Real WhatsApp code lifetime |
+| `PAIRING_RATE_COOLDOWN_MS` | `600000` | Base cooldown after rate-overlimit |
+| `OWNER_NUMBER`, `OPENWEATHER_API_KEY` | existing values | Preserved bot configuration |
+| `JUNE_RSS_WARN_MB`, `JUNE_MAX_STORED_CHATS`, `JUNE_MAX_MEDIA_MB`, `JUNE_HOT_RELOAD` | existing defaults | Preserved production runtime tuning |
 
-Node.js 24 and npm 10 or newer are required. Install with `npm install` (or `npm ci` when the lockfile is present), then use `npm start` for the website plus bot. `npm run start:bot` runs only the bot. `npm test` runs the fake-bot API and persistence tests; test fixtures never run in production.
+Node.js 24 and npm 10 or newer are required. Use `npm ci` and `npm start` for the website and supervisor, or `npm run start:bot` only when intentionally running the preserved bot entrypoint. `npm test` runs the deterministic test fixtures; those fixtures never run in production.
 
-## Deployment
+## Deployment alternatives
 
-- **Heroku:** `Procfile` uses `web: node server.js`; Node buildpack, Heroku-26 and one web dyno are retained. No database add-on is declared.
-- **Render:** `render.yaml` uses Node 24 and the same start command. Add a persistent disk if you want local credentials to survive redeployment.
-- **Railway / Docker:** use `node server.js` or the Docker image. The image runs as the unprivileged `node` user; the workdir is owned by that user so auth directories and `.env` writes are permitted.
+Heroku is the tested deployment manifest because it supplies managed Postgres and the one-click View flow. Render, Railway and Docker can run `node server.js`, but they must provide a genuinely durable `DATABASE_URL` and `CREDENTIAL_ENCRYPTION_KEY` if credentials must survive replacement. A local directory on an ephemeral container is not permanent storage.
 
-### Tests and live validation
+## Tests and live validation
 
-Automated tests use deterministic fake bot processes to verify real code extraction, redacted logs, duplicate prevention, rate-limit cooldown, failure reporting, expiry, child termination, directory creation and restart metadata. They do not prove a WhatsApp connection.
+The automated suite has 21 passing tests. It covers syntax, configuration and API behavior; same-phone independent instances; distinct processes, ports, auth paths and runtime state; per-instance rate limits; idempotent retries; ENOENT prevention; encrypted snapshot storage; restart metadata; path traversal protection; failure reporting; expiry; deletion; and redacted diagnostics.
 
-**A real live WhatsApp pairing test has not been performed in this environment.** Do not treat a synthetic test code as proof of live pairing; follow the actual code on the website with a WhatsApp account, and verify the dashboard's connected state after login.
+A real live WhatsApp pairing and a real Heroku deployment have **not** been performed in this environment. The automated pairing codes are deterministic fixture output and are not WhatsApp codes. Follow the actual code returned by a deployed bot with a WhatsApp account before treating a live connection as verified.

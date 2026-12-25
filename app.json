@@ -3,24 +3,21 @@
   "description": "𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ - WhatsApp MD Multi-Device Bot powered by Baileys",
   "repository": "https://github.com/dark-saints/0-code-breaker-main",
   "logo": "https://u.pone.rs/nyufvtqx.jpeg",
-  "keywords": [
-    "whatsapp",
-    "baileys",
-    "bot",
-    "node",
-    "md",
-    "𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ"
-  ],
+  "keywords": ["whatsapp", "baileys", "bot", "node", "md", "𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ"],
   "stack": "heroku-26",
-  "buildpacks": [
-    {
-      "url": "https://github.com/heroku/heroku-buildpack-nodejs.git"
-    }
-  ],
-  "formation": {
-    "web": {
-      "quantity": 1,
-      "size": "basic"
-    }
-  }
+  "buildpacks": [{"url": "https://github.com/heroku/heroku-buildpack-nodejs.git"}],
+  "addons": [{"plan": "heroku-postgresql:essential-0"}],
+  "env": {
+    "NODE_ENV": {"value": "production"},
+    "MAX_INSTANCES": {"value": "3"},
+    "AUTO_RESUME": {"value": "true"},
+    "REQUIRE_PERSISTENT_STORAGE": {"value": "true"},
+    "CREDENTIAL_ENCRYPTION_KEY": {"generator": "secret"},
+    "PAIRING_START_TIMEOUT_MS": {"value": "120000"},
+    "PAIRING_CODE_TTL_MS": {"value": "300000"},
+    "PAIRING_RATE_COOLDOWN_MS": {"value": "600000"},
+    "OWNER_NUMBER": {"required": false},
+    "OPENWEATHER_API_KEY": {"required": false}
+  },
+  "formation": {"web": {"quantity": 1, "size": "basic"}}
 }
